@@ -2,9 +2,15 @@ import { useEffect, useReducer, useRef, useState } from 'react';
 import type { ConsoleConfig, ConsoleEvent, Mode, Phase } from '../shared/types.ts';
 import { BrowserSession } from './session.ts';
 import { emptyState, reduceEvent } from './state.ts';
-import type { ViewState } from './state.ts';
+import type { Activity, ViewState } from './state.ts';
 
 const modeNames: Record<Mode, string> = { responses: 'Managed by Live', client: 'Managed by app' };
+const activityLabels: Record<Activity['status'], string> = {
+  running: 'Working',
+  completed: 'Done',
+  failed: 'Failed',
+  interrupted: 'Interrupted',
+};
 const phaseLabels: Record<Phase, string> = {
   idle: '',
   connecting: 'Connecting…',
@@ -369,9 +375,7 @@ export function App() {
                 <article className="activity-group" key={a.id}>
                   <header>
                     <strong>{modeNames[a.mode]}</strong>
-                    <span className={`activity-status ${a.status}`}>
-                      {a.status === 'running' ? 'Working' : a.status === 'completed' ? 'Done' : 'Failed'}
-                    </span>
+                    <span className={`activity-status ${a.status}`}>{activityLabels[a.status]}</span>
                   </header>
                   {a.tools.map((t) => (
                     <div className="tool-result" key={t.id}>

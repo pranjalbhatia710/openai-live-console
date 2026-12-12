@@ -77,6 +77,8 @@ The app does not save audio or transcripts to disk. Transcripts and bounded even
 
 Missing final usage is labeled incomplete. A disconnected socket alone does not prove the upstream session ended. Check API usage if finalization cannot be confirmed.
 
+If the console closes a session before a backend task reports its outcome, the Activity panel marks the task **Interrupted**. Any tool results or partial answer already received remain visible.
+
 This is an educational sample provided as-is, not a supported production service. Use repository issues for reproducible sample bugs and the [OpenAI Help Center](https://help.openai.com/) for account or billing questions. Report security issues privately using [SECURITY.md](SECURITY.md).
 
 Licensed under the [MIT License](LICENSE). Third-party dependencies retain their [own licenses and notices](THIRD_PARTY_NOTICES.md).

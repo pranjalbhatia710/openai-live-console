@@ -429,6 +429,9 @@ select {
 .activity-status.running {
   color: #806329;
 }
+.activity-status.interrupted {
+  color: var(--muted);
+}
 .tool-result {
   margin-top: 15px;
   border-left: 2px solid #c8d7ba;

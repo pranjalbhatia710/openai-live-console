@@ -1,9 +1,9 @@
-import type { ConsoleEvent, TranscriptGroup } from '../shared/types.ts';
+import type { ActivityStatus, ConsoleEvent, TranscriptGroup } from '../shared/types.ts';
 
 export interface Activity {
   id: string;
   mode: 'responses' | 'client';
-  status: 'running' | 'completed' | 'failed';
+  status: ActivityStatus | 'interrupted';
   detail: string;
   text: string;
   tools: Extract<ConsoleEvent, { type: 'tool' }>[];
@@ -98,6 +98,8 @@ export function reduceEvent(state: ViewState, event: ConsoleEvent): ViewState {
   if (event.type === 'closed')
     return {
       ...state,
+      // The session can end before the backend reports a delegation outcome.
+      activities: state.activities.map((a) => (a.status === 'running' ? { ...a, status: 'interrupted' } : a)),
       seconds: event.seconds,
       inputTokens: Math.max(state.inputTokens, event.inputTokens),
       outputTokens: Math.max(state.outputTokens, event.outputTokens),
